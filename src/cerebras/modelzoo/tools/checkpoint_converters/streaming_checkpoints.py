@@ -110,9 +110,18 @@ class StreamingShardedHFReader:
             file: [] for file in sorted(set(self.weight_map.values()))
         }
 
+        base_path = Path(self.index_dir).resolve()
         for file in self.file2keys:
-            shard_path = os.path.join(self.index_dir, file)
-            if not os.path.exists(shard_path):
+            if os.path.isabs(file):
+                raise ValueError(
+                    f"weight_map entry must be a relative path: {file!r}"
+                )
+            shard_path = (base_path / file).resolve()
+            if not shard_path.is_relative_to(base_path):
+                raise ValueError(
+                    f"weight_map entry escapes checkpoint directory: {file!r}"
+                )
+            if not shard_path.exists():
                 raise FileNotFoundError(
                     f"Detected missing checkpoint shard: {shard_path}"
                 )
