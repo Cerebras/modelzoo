@@ -13,6 +13,7 @@
 # limitations under the License.
 
 # isort: off
+import os
 import sys
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "../../../"))
@@ -24,7 +25,6 @@ python modelzoo/tools/checkpoint_converters/internal/vae_hf_cs.py --dest_ckpt_pa
 """
 import argparse
 import logging
-import os
 from typing import Tuple
 
 import cerebras.pytorch as cstorch
